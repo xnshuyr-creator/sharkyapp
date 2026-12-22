@@ -6,6 +6,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o SharkCall-v1-source.zip -x '.github/*'
+      - run: |
+          echo "android { defaultConfig { ndk { abiFilters 'arm64-v8a' } }; packaging { jniLibs { useLegacyPackaging = true } } }" >> app/build.gradle
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
